@@ -32,9 +32,7 @@ public class Day3 {
                         }
                         for (int dd = 1; dd <= d; ++dd) {
                             if (y+d+dd < board.length
-                                    && y+dd < board.length
                                     && x-dd >= 0
-                                    && x+d-dd < board[y].length
                                     && board[y+d][x-dd] == '#' && board[y+dd][x+d] == '#' && board[y+d+dd][x+d-dd] == '#') {
                                 ++count;
                             }
