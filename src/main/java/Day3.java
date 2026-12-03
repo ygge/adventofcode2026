@@ -1,23 +1,10 @@
 import util.Util;
 
-import java.util.HashMap;
-import java.util.List;
-
 public class Day3 {
 
     public static void main(String[] args) {
         var input = Util.readBoard();
-        /*
-        var input = new char[][]{
-                {'#', '.', '.', '#', '.', '.', '#'},
-                {'.', '.', '.', '.', '.', '.', '.'},
-                {'.', '.', '.', '.', '.', '.', '.'},
-                {'#', '.', '.', '#', '.', '.', '#'},
-                {'.', '.', '.', '.', '.', '.', '.'},
-                {'.', '.', '.', '.', '.', '.', '.'},
-                {'#', '.', '.', '#', '.', '.', '#'}
-        };*/
-        //Util.submitPart1(part1(input));
+        Util.submitPart1(part1(input));
         Util.submitPart2(part2(input));
     }
 
@@ -30,11 +17,13 @@ public class Day3 {
                         if (board[y+d][x] == '#' && board[y][x+d] == '#' && board[y+d][x+d] == '#') {
                             ++count;
                         }
-                        for (int dd = 1; dd <= d; ++dd) {
-                            if (y+d+dd < board.length
-                                    && x-dd >= 0
-                                    && board[y+d][x-dd] == '#' && board[y+dd][x+d] == '#' && board[y+d+dd][x+d-dd] == '#') {
-                                ++count;
+                        for (int dd = 1; ; ++dd) {
+                            if (y+d+dd < board.length && x-dd >= 0) {
+                                if (board[y+d][x-dd] == '#' && board[y+dd][x+d] == '#' && board[y+d+dd][x+d-dd] == '#') {
+                                    ++count;
+                                }
+                            } else {
+                                break;
                             }
                         }
                     }
