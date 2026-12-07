@@ -8,18 +8,8 @@ private static final Map<Integer, Pos> POSITIONS = Map.of(
 );
 
 void main() {
-    /*
-    Util.verifySubmission();
-    var input = Util.toStringList("7-8\n" +
-            "6-9,8\n" +
-            "1-4,6\n" +
-            "5-7,6,2\n" +
-            "9-2,4\n" +
-            "3-1\n" +
-            "8-3");
-     */
     var input = Util.readStrings();
-    //Util.submitPart1(part1(input));
+    Util.submitPart1(part1(input));
     Util.submitPart2(part2(input));
 }
 
