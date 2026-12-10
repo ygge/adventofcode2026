@@ -12,40 +12,8 @@ private static final Map<Character, Integer> COST = Map.of(
 );
 
 void main() {
-    Util.verifySubmission();
-    /*
-    var board = new char[][] {
-            "...#..".toCharArray(),
-            "......".toCharArray(),
-            "F...F.".toCharArray(),
-            "L..7..".toCharArray(),
-            "......".toCharArray(),
-            "...#..".toCharArray()
-    };
-     */
-    /*
-    var board = new char[][] {
-            "..........".toCharArray(),
-            ".|.F..|...".toCharArray(),
-            "..|....-..".toCharArray(),
-            "...L.F-..J".toCharArray(),
-            "L...#...-.".toCharArray(),
-            ".....-...|".toCharArray(),
-            "..7#L..|..".toCharArray(),
-            "|.........".toCharArray(),
-            "..||..-.-.".toCharArray(),
-            "..........".toCharArray()
-    };
-     */
-    /*
-    var board = new char[][] {
-            "...".toCharArray(),
-            ".#.".toCharArray(),
-            "...".toCharArray()
-    };
-     */
     var board = Util.readBoard();
-    //Util.submitPart1(part1(board));
+    Util.submitPart1(part1(board));
     Util.submitPart2(part2(board));
 }
 
