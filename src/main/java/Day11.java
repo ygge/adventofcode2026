@@ -1,23 +1,8 @@
 import util.Util;
 
 void main() {
-    Util.verifySubmission();
-
-    var input = Util.toStringList("acc = acc + 48 if acc < 460\n" +
-            "acc = 1538 - acc\n" +
-            "acc = 2109 - acc if acc > 1055\n" +
-            "acc = acc + 513\n" +
-            "acc = acc + -8 if acc > 1554\n" +
-            "acc = 3937 - acc\n" +
-            "acc = 4773 - acc if acc > 2385\n" +
-            "acc = acc + 1 if acc > 2380\n" +
-            "acc = 4765 - acc if acc < 2382\n" +
-            "acc = acc + -1 if acc < 2384\n" +
-            "acc = 4769 - acc if acc < 2385\n" +
-            "acc = acc + -359");
-
-    //var input = Util.readStrings();
-    //Util.submitPart1(part1(input));
+    var input = Util.readStrings();
+    Util.submitPart1(part1(input));
     Util.submitPart2(part2(input));
 }
 
@@ -53,7 +38,6 @@ private long part2(List<String> input) {
             }
         }
         current.add(c);
-        System.out.printf("after '%s' got %s%n", ins, current);
     }
     return current.stream()
             .map(p -> p.length)
@@ -67,7 +51,7 @@ private Set<Series> calc(Series value, String[] split, boolean add, long other) 
     } else if (split[0].equals("acc")) {
         start = new Series(value.start + other, value.length);
     } else {
-        start = new Series(other - value.start, value.length);
+        start = new Series(other - value.start - value.length + 1, value.length);
     }
     if (split.length > 3) {
         var greater = split[5].equals(">");
@@ -77,12 +61,12 @@ private Set<Series> calc(Series value, String[] split, boolean add, long other) 
             if (start.start > cmp) {
                 possible.add(start);
             } else if (start.start + start.length - 1 > cmp) {
-                possible.add(new Series(cmp + 1, start.start + start.length - cmp));
+                possible.add(new Series(cmp + 1, start.start + start.length - cmp - 1));
             }
-            if (value.start + value.length < cmp) {
+            if (value.start + value.length <= cmp) {
                 possible.add(value);
-            } else if (value.start < cmp) {
-                possible.add(new Series(value.start, cmp - value.start));
+            } else if (value.start <= cmp) {
+                possible.add(new Series(value.start, cmp - value.start + 1));
             }
         } else {
             if (start.start + start.length < cmp) {
